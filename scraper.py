@@ -1,6 +1,7 @@
 import csv
 import json
 import datetime
+import sys
 
 DISTRICTS = {
     "Baksa", "Barpeta", "Biswanath", "Bongaigaon", "Cachar", "Charaideo", "Chirang",
@@ -10,14 +11,27 @@ DISTRICTS = {
     "Sonitpur", "South Salmara-Mankachar", "Tamulpur", "Tinsukia", "Udalguri",
     "West Karbi Anglong", "Bajali"
 }
-ALIASES = {"Karimganj": "Sribhumi"}
+ALIASES = {
+    "Karimganj": "Sribhumi",
+    "Kamrup Metropolitan": "Kamrup Metro",
+    "Kamrup Rural": "Kamrup",
+}
 REQUIRED = ["title", "district", "department", "ref", "closing_date", "link"]
+CSV_FILE = "tenders_manual.csv"
+OUT_FILE = "tenders.json"
+
 
 def main():
     today = datetime.date.today()
     tenders, errors = [], []
 
-    with open("tenders_manual.csv", newline="", encoding="utf-8") as f:
+    try:
+        f = open(CSV_FILE, newline="", encoding="utf-8")
+    except FileNotFoundError:
+        print(f"ERROR: '{CSV_FILE}' nahi mili. Isi folder mein banayein.")
+        sys.exit(1)
+
+    with f:
         for line_no, row in enumerate(csv.DictReader(f), start=2):
             row = {k: (v or "").strip() for k, v in row.items()}
             missing = [k for k in REQUIRED if not row.get(k)]
@@ -31,7 +45,7 @@ def main():
                 continue
 
             if not row["link"].startswith("https://"):
-                errors.append(f"Line {line_no}: link https se shuru hona chahiye")
+                errors.append(f"Line {line_no}: link https:// se shuru hona chahiye")
                 continue
 
             try:
@@ -53,12 +67,13 @@ def main():
                 "link": row["link"],
             })
 
-    with open("tenders.json", "w", encoding="utf-8") as f:
-        json.dump(tenders, f, ensure_ascii=False, indent=2)
+    with open(OUT_FILE, "w", encoding="utf-8") as out:
+        json.dump(tenders, out, ensure_ascii=False, indent=2)
 
     print(f"{len(tenders)} active tenders likhe gaye.")
     for e in errors:
         print("WARNING:", e)
+
 
 if __name__ == "__main__":
     main()

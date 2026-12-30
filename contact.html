@@ -1,46 +1,226 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us | LMO-AI</title>
+    <title>LOCAL MARKET OPPORTUNITY AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background-color: #f4f6f9; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; color: #333; }
-        .hero-section { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 40px 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 30px; }
-        .container { max-width: 800px; margin: 0 auto; padding: 0 15px; }
-        .contact-card { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 6px solid #1e3c72; margin-bottom: 30px; }
-        .contact-info { margin-bottom: 20px; font-size: 1.1rem; }
-        .contact-info strong { color: #1e3c72; }
-        .back-btn { display: inline-block; background-color: #1e3c72; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: 600; margin-top: 20px; }
-        .footer-text { text-align: center; font-size: 0.85rem; color: #888; margin-top: 40px; }
+        html { scroll-behavior: smooth; }
+        body { background-color: #0b0f19; color: #f3f4f6; }
+        .glass-panel { background: rgba(17, 24, 39, 0.7); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); }
+        .glow-effect:hover { box-shadow: 0 0 20px rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.4); }
     </style>
 </head>
-<body>
+<body class="min-h-screen font-sans antialiased selection:bg-emerald-500 selection:text-slate-950">
 
-    <div class="hero-section">
-        <div class="container">
-            <h1>Contact Advertisement & Support</h1>
-            <p>Get in touch to place banner ads or verify local procurement logs</p>
+    <!-- Top Status Ribbon -->
+    <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-slate-800 text-center py-2 px-4 text-xs font-bold tracking-widest uppercase text-white shadow-lg flex flex-wrap justify-between items-center gap-2">
+        <div class="flex items-center gap-2 mx-auto md:mx-0">
+            <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+            </span>
+            <span>Live Tender Feed | Assam</span>
         </div>
     </div>
 
-    <div class="container">
-        <div class="contact-card">
-            <div class="contact-info">
-                <p>📧 <strong>Official Email:</strong> goutamchetysuraj9@gmail.com</p>
+    <div class="max-w-7xl mx-auto p-4 md:p-6 lg:p-8">
+
+        <!-- Header -->
+        <header class="glass-panel rounded-2xl p-6 mb-8 flex flex-col md:flex-row justify-between items-center gap-4 border-l-4 border-emerald-500 shadow-xl">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-black tracking-tight text-white flex items-center gap-3">
+                    <i class="fa-solid fa-square-poll-vertical text-emerald-400"></i> LOCAL MARKET OPPORTUNITY AI
+                </h1>
+                <p class="text-slate-400 text-sm mt-1">
+                    Assam State Public Procurement & Tender Intelligence Dashboard (All 35 Districts)
+                </p>
             </div>
-            <div class="contact-info">
-                <p>📍 <strong>Regional Operations Office:</strong> Udalguri, BTR, Assam</p>
+            <div class="flex flex-wrap gap-2 justify-center">
+                <span class="bg-emerald-950/80 text-emerald-400 text-xs font-bold px-3 py-1.5 rounded-full border border-emerald-800/60">
+                    <i class="fa-solid fa-circle-check mr-1"></i> Tender Feed
+                </span>
             </div>
-            <div class="contact-info" style="background-color: #e8f4fd; padding: 15px; border-radius: 8px; margin-top: 25px;">
-                <p style="font-weight: 600; color: #2c3e50; margin-bottom: 5px;">💼 For Local Banner Ads & Premium Matrix Access:</p>
-                <p style="font-size: 0.95rem; color: #555;">Agar aap Udalguri ya BTR area ke contractor hain aur apni company ka banner lagwana chahte hain, toh kripya upar diye gaye email par contact karein.</p>
+        </header>
+
+        <!-- District Filter -->
+        <div class="glass-panel rounded-xl p-4 mb-8 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-map-location-dot text-emerald-400 text-lg"></i>
+                <div>
+                    <h3 class="text-sm font-bold text-slate-200">📍 Region Filter</h3>
+                    <p class="text-slate-400 text-[11px]">Assam ke kisi bhi district ko chunein</p>
+                </div>
             </div>
-            <a href="index.html" class="back-btn">← Back to Dashboard</a>
+            <select id="districtFilter" class="w-full sm:w-72 bg-slate-900 border border-slate-700 text-slate-100 px-4 py-2.5 rounded-lg text-sm font-medium focus:outline-none focus:border-emerald-500 transition-all cursor-pointer shadow-inner">
+            </select>
         </div>
-        <p class="footer-text">© 2026 MARKET SYSTEM AI (LMO-AI). Family Nominee Asset Network.</p>
+
+        <!-- Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+
+            <!-- Sidebar -->
+            <aside class="space-y-6 lg:col-span-1">
+                <div class="glass-panel rounded-xl p-4 shadow-md sticky top-6">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4 px-2">Navigation</h2>
+                    <nav class="space-y-1">
+                        <a href="#live-tenders" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-300 hover:bg-slate-800/60 hover:text-emerald-400 transition-all border-l-4 border-transparent hover:border-emerald-500">
+                            <i class="fa-solid fa-chart-line w-5 text-center text-emerald-400"></i> Live Tenders
+                        </a>
+                        <a href="#msme-niche" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-300 hover:bg-slate-800/60 hover:text-emerald-400 transition-all border-l-4 border-transparent hover:border-emerald-500">
+                            <i class="fa-solid fa-bullseye w-5 text-center text-teal-400"></i> MSME Info
+                        </a>
+                        <a href="#how-to-apply" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-300 hover:bg-slate-800/60 hover:text-emerald-400 transition-all border-l-4 border-transparent hover:border-emerald-500">
+                            <i class="fa-solid fa-gears w-5 text-center text-purple-400"></i> Bid Guide
+                        </a>
+                        <a href="#about-system" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-300 hover:bg-slate-800/60 hover:text-emerald-400 transition-all border-l-4 border-transparent hover:border-emerald-500">
+                            <i class="fa-solid fa-circle-info w-5 text-center text-amber-400"></i> About
+                        </a>
+                        <a href="#contact-support" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-300 hover:bg-slate-800/60 hover:text-emerald-400 transition-all border-l-4 border-transparent hover:border-emerald-500">
+                            <i class="fa-solid fa-headset w-5 text-center text-rose-400"></i> Contact
+                        </a>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Main -->
+            <main class="lg:col-span-3 space-y-8">
+
+                <section id="live-tenders" class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                        <h2 class="text-lg font-bold text-slate-200 flex items-center gap-2">
+                            <i class="fa-solid fa-satellite-dish text-emerald-400"></i> Live Tenders
+                        </h2>
+                    </div>
+                    <div id="tenderCardContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <p class="text-slate-400 text-sm p-4">Tenders load ho rahe hain...</p>
+                    </div>
+                </section>
+
+                <section id="msme-niche" class="glass-panel border-t-2 border-emerald-500 rounded-xl p-5 space-y-4 shadow-md">
+                    <h2 class="text-base font-bold text-slate-200 flex items-center gap-2 border-b border-slate-800 pb-2">
+                        <i class="fa-solid fa-award text-emerald-400"></i> MSME Information
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="bg-slate-900/40 p-4 rounded-lg border border-slate-800/60">
+                            <h4 class="font-bold text-emerald-400 text-xs uppercase tracking-wide mb-1">EMD Exemption</h4>
+                            <p class="text-slate-300 text-xs leading-relaxed">MSME ko EMD mein chhoot mil sakti hai, lekin ye har tender ki shart par nirbhar karta hai. Bid karne se pehle tender notice ki EMD clause zaroor padhein.</p>
+                        </div>
+                        <div class="bg-slate-900/40 p-4 rounded-lg border border-slate-800/60">
+                            <h4 class="font-bold text-emerald-400 text-xs uppercase tracking-wide mb-1">Udyam Registration</h4>
+                            <p class="text-slate-300 text-xs leading-relaxed">Udyam registration se MSME ki kai procurement facilities mil sakti hain. Registration ki detail official Udyam portal par dekhein.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="how-to-apply" class="glass-panel border-t-2 border-teal-500 rounded-xl p-5 space-y-4 shadow-md">
+                    <h2 class="text-base font-bold text-slate-200 flex items-center gap-2 border-b border-slate-800 pb-2">
+                        <i class="fa-solid fa-gears text-teal-400"></i> Bid Guide
+                    </h2>
+                    <ol class="list-decimal list-inside text-sm text-slate-300 space-y-2">
+                        <li>Tender ka notice official portal par padhein.</li>
+                        <li>Eligibility, EMD aur closing date check karein.</li>
+                        <li>Zaroori documents taiyar rakhein.</li>
+                        <li>Bid official portal par hi submit karein.</li>
+                    </ol>
+                </section>
+
+                <section id="about-system" class="glass-panel rounded-xl p-5 shadow-md space-y-3">
+                    <h2 class="text-base font-bold text-slate-200 pb-2 border-b border-slate-800">About This Platform</h2>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        LOCAL MARKET OPPORTUNITY AI ek jaankari wala platform hai jo Assam ke public procurement aur tender notices ko ek jagah dikhane ka kaam karta hai. Ye koi bank, loan provider ya tender ki official sanstha nahi hai.
+                    </p>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Har tender ki final detail, closing date aur bid process ke liye hamesha official government portal dekhein. Bid submit karne ki zimmedari bidder ki khud ki hoti hai.
+                    </p>
+                </section>
+
+                <section id="contact-support" class="glass-panel rounded-xl p-5 shadow-md space-y-3">
+                    <h2 class="text-base font-bold text-slate-200 pb-2 border-b border-slate-800">Contact</h2>
+                    <p class="text-sm text-slate-300">📧 Email: <a href="mailto:goutamchetysuraj9@gmail.com" class="text-emerald-400 hover:underline">goutamchetysuraj9@gmail.com</a></p>
+                    <p class="text-sm text-slate-300">📍 Location: Udalguri, BTR, Assam</p>
+                    <p class="text-xs text-slate-400">Ads ya partnership ke liye email karein. Tender ki jaankari ke liye official portal se verify karein.</p>
+                </section>
+
+            </main>
+        </div>
     </div>
 
+    <script>
+        const ASSAM_DISTRICTS = [
+            "Bajali", "Baksa", "Barpeta", "Biswanath", "Bongaigaon", "Cachar", "Charaideo",
+            "Chirang", "Darrang", "Dhemaji", "Dhubri", "Dibrugarh", "Dima Hasao", "Goalpara",
+            "Golaghat", "Hailakandi", "Hojai", "Jorhat", "Kamrup", "Kamrup Metro", "Karbi Anglong",
+            "Sribhumi", "Kokrajhar", "Lakhimpur", "Majuli", "Morigaon", "Nagaon", "Nalbari",
+            "Sivasagar", "Sonitpur", "South Salmara-Mankachar", "Tamulpur", "Tinsukia", "Udalguri", "West Karbi Anglong"
+        ];
+
+        const esc = v => String(v ?? '').replace(/[&<>"']/g, c =>
+            ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        const districtSelect = document.getElementById('districtFilter');
+        const container = document.getElementById('tenderCardContainer');
+        let allTenders = [];
+
+        function normalizeDistrict(name) {
+            const clean = String(name ?? '').trim();
+            return clean === 'Karimganj' ? 'Sribhumi' : clean;
+        }
+
+        function fillDistricts() {
+            const names = [...new Set(ASSAM_DISTRICTS.map(normalizeDistrict))].sort();
+            districtSelect.innerHTML = '<option value="ALL">All 35 Districts</option>';
+            names.forEach(d => {
+                const o = document.createElement('option');
+                o.value = d;
+                o.textContent = d;
+                districtSelect.appendChild(o);
+            });
+        }
+
+        function render() {
+            const selected = districtSelect.value;
+            const list = allTenders.filter(t =>
+                selected === 'ALL' || normalizeDistrict(t.district || t.location) === selected
+            );
+
+            if (list.length === 0) {
+                container.innerHTML = '<p class="text-slate-400 text-sm p-4">Is district ke liye abhi koi active tender nahi hai.</p>';
+                return;
+            }
+
+            container.innerHTML = list.map(t => {
+                const link = /^https?:\/\//.test(t.link || '') ? t.link : 'https://assamtenders.gov.in';
+                return `
+                    <div class="glass-panel rounded-xl p-4 glow-effect transition-all">
+                        <div class="text-emerald-400 text-xs font-bold mb-1">📍 ${esc(t.location || t.district)}</div>
+                        <h3 class="text-sm font-bold text-slate-100 mb-2">${esc(t.title)}</h3>
+                        <p class="text-xs text-slate-400">Department: ${esc(t.department)} | Ref: ${esc(t.ref)}</p>
+                        <p class="text-xs text-amber-300 mt-1">Closing: ${esc(t.closingDate)}</p>
+                        <a href="${esc(link)}" target="_blank" rel="noopener noreferrer"
+                           class="inline-block mt-3 text-xs font-bold text-emerald-400 hover:underline">
+                            Official Portal par dekhein →
+                        </a>
+                    </div>`;
+            }).join('');
+        }
+
+        async function init() {
+            fillDistricts();
+            districtSelect.addEventListener('change', render);
+            try {
+                const res = await fetch('./tenders.json?t=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                allTenders = Array.isArray(data) ? data : (data.tenders || []);
+                render();
+            } catch (e) {
+                container.innerHTML = `<p class="text-rose-400 text-sm p-4">Tenders load nahi ho paaye: ${esc(e.message)}</p>`;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
 </body>
-</html>

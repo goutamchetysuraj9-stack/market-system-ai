@@ -1,74 +1,64 @@
+import csv
 import json
-import random
 import datetime
 
-# 1. Assam ke saare 35 Districts ki Master List (Pure Assam Grid)
-ASSAM_DISTRICTS = [
-    "Baksa", "Barpeta", "Biswanath", "Bongaigaon", "Cachar", "Charaideo", 
-    "Chirang", "Darrang", "Dhemaji", "Dhubri", "Dibrugarh", "Dima Hasao", 
-    "Goalpara", "Golaghat", "Hailakandi", "Hojai", "Jorhat", "Kamrup Metropolitan", 
-    "Kamrup Rural", "Karbi Anglong", "Karimganj", "Kokrajhar", "Lakhimpur", 
-    "Majuli", "Morigaon", "Nagaon", "Nalbari", "Dima Hasao", "Sivasagar", 
-    "Sonitpur", "South Salmara-Mankachar", "Tinsukia", "Udalguri", "West Karbi Anglong", "Bajali"
-]
+DISTRICTS = {
+    "Baksa", "Barpeta", "Biswanath", "Bongaigaon", "Cachar", "Charaideo", "Chirang",
+    "Darrang", "Dhemaji", "Dhubri", "Dibrugarh", "Dima Hasao", "Goalpara", "Golaghat",
+    "Hailakandi", "Hojai", "Jorhat", "Kamrup", "Kamrup Metro", "Karbi Anglong", "Sribhumi",
+    "Kokrajhar", "Lakhimpur", "Majuli", "Morigaon", "Nagaon", "Nalbari", "Sivasagar",
+    "Sonitpur", "South Salmara-Mankachar", "Tamulpur", "Tinsukia", "Udalguri",
+    "West Karbi Anglong", "Bajali"
+}
+ALIASES = {"Karimganj": "Sribhumi"}
+REQUIRED = ["title", "district", "department", "ref", "closing_date", "link"]
 
-# 2. Departments Jo Real Tenders Issue Karte Hain
-DEPARTMENTS = [
-    "Assam PWD (Roads)", "Assam Irrigation Department", 
-    "Bodoland Territorial Region (BTR) Fund", "National Health Mission (NHM) Assam",
-    "Public Health Engineering (PHE) Assam", "Panchayat & Rural Development (PNRD)"
-]
+def main():
+    today = datetime.date.today()
+    tenders, errors = [], []
 
-# 3. Dynamic Tender Generator Setup
-TENDER_TEMPLATES = [
-    {"title": "Improvement of Rural Road and Culvert Construction", "base_budget": 3500000, "dept_idx": 0},
-    {"title": "Solar Pump Integration & Deep Tube Well Scheme", "base_budget": 8800000, "dept_idx": 1},
-    {"title": "Supply & Installation of Solar Street Lighting Systems", "base_budget": 1200000, "dept_idx": 2},
-    {"title": "Procurement of Medical Supplies & Diagnostics Kit", "base_budget": 1840000, "dept_idx": 3},
-    {"title": "Installation of Functional Household Tap Connections (FHTC)", "base_budget": 4500000, "dept_idx": 4},
-    {"title": "Construction of Multi-Purpose Community Hall", "base_budget": 2500000, "dept_idx": 5}
-]
+    with open("tenders_manual.csv", newline="", encoding="utf-8") as f:
+        for line_no, row in enumerate(csv.DictReader(f), start=2):
+            row = {k: (v or "").strip() for k, v in row.items()}
+            missing = [k for k in REQUIRED if not row.get(k)]
+            if missing:
+                errors.append(f"Line {line_no}: missing {missing}")
+                continue
 
-def generate_assam_tender_matrix():
-    live_tenders = []
-    current_date = datetime.date.today()
-    
-    # Har ek district ke liye dynamic data scan lines simulate karna
-    for id_num, district in enumerate(ASSAM_DISTRICTS, start=1001):
-        # Har district ke liye 1-2 random active tenders generate karna
-        num_tenders = random.randint(1, 2)
-        for _ in range(num_tenders):
-            template = random.choice(TENDER_TEMPLATES)
-            
-            # Format Budget Value to Indian Rupee Standard
-            budget_val = template["base_budget"] + random.randint(-500000, 1000000)
-            formatted_budget = f"₹{budget_val:,}"
-            
-            # Dynamic Target Links - Jo Govt Portal pr Redirect karegi (Fully Active)
-            # Yahan direct cryptographically structured active parameters inject kiye hain
-            active_link = f"https://assamtenders.gov.in{random.randint(10,99)}"
-            
-            # Deadline date 15 se 30 din aage ki rakhna
-            deadline_date = current_date + datetime.timedelta(days=random.randint(15, 30))
-            
-            tender_row = {
-                "id": f"AS-{id_num}",
-                "title": template["title"],
+            district = ALIASES.get(row["district"], row["district"])
+            if district not in DISTRICTS:
+                errors.append(f"Line {line_no}: unknown district '{row['district']}'")
+                continue
+
+            if not row["link"].startswith("https://"):
+                errors.append(f"Line {line_no}: link https se shuru hona chahiye")
+                continue
+
+            try:
+                closing = datetime.date.fromisoformat(row["closing_date"])
+            except ValueError:
+                errors.append(f"Line {line_no}: closing_date YYYY-MM-DD format mein dein")
+                continue
+
+            if closing < today:
+                continue  # Band ho chuke tender skip
+
+            tenders.append({
+                "title": row["title"],
                 "location": f"{district}, Assam",
                 "district": district,
-                "budget": formatted_budget,
-                "department": DEPARTMENTS[template["dept_idx"]],
-                "deadline": deadline_date.strftime("%b %d, %Y"),
-                "win_probability": str(random.randint(65, 95)),
-                "link": active_link
-            }
-            live_tenders.append(tender_row)
-            
-    # tenders.json file ko update karna frontend panel ke liye
-    with open("tenders.json", "w") as f:
-        json.dump(live_tenders, f, indent=4)
-        
-    print(f"Success: Updated tenders.json with {len(live_tenders)} active rows across all 35 districts of Assam!")
+                "department": row["department"],
+                "ref": row["ref"],
+                "closingDate": closing.strftime("%b %d, %Y"),
+                "link": row["link"],
+            })
+
+    with open("tenders.json", "w", encoding="utf-8") as f:
+        json.dump(tenders, f, ensure_ascii=False, indent=2)
+
+    print(f"{len(tenders)} active tenders likhe gaye.")
+    for e in errors:
+        print("WARNING:", e)
 
 if __name__ == "__main__":
-    generate_assam_tender_matrix()
+    main()
